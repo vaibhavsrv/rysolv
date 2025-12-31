@@ -1,4 +1,6 @@
 import React, { Fragment } from 'react';
+import { Link } from 'react-router-dom';
+
 import T from 'prop-types';
 
 import { ConditionalRender } from 'components/base_ui';
@@ -56,56 +58,62 @@ const JobsList = ({ handleNav, handleSelectKeyword, jobs }) => {
 
           return (
             <Fragment key={`job-${id}`}>
-              <JobCard onClick={() => handleNav(`/jobs/${id}`)}>
-                <ConditionalRender
-                  Component={<JobLogo src={companyLogo} />}
-                  FallbackComponent={
-                    <JobLogoWrapper>{firstLetterOfCompany}</JobLogoWrapper>
-                  }
-                  shouldRender={!!companyLogo}
-                />
-                <JobContent>
-                  <ContentWrapper>
-                    <TopContentWrapper>
-                      <CardTitleWrapper>
-                        <JobTitle>{title.toLowerCase()}&nbsp;</JobTitle>
-                        <JobCompanyWrapper>
-                          <TextWrapper>at&nbsp;</TextWrapper>
-                          <JobCompany>{companyName.toLowerCase()}</JobCompany>
-                        </JobCompanyWrapper>
-                      </CardTitleWrapper>
-                      <PostedDate>{generatePostedDate(createdDate)}</PostedDate>
-                    </TopContentWrapper>
-                    <MiddleContentWrapper>
-                      <JobSalary>
-                        <span aria-label="money-icon" role="img">
-                          &#128176;
-                        </span>
-                        {formatDollarAmount(salaryNumber - 15000, true)}
-                        &nbsp;-&nbsp;
-                        {formatDollarAmount(salaryNumber, true)}
-                      </JobSalary>
-                      <JobLocation>
-                        <span aria-label="world-icon" role="img">
-                          &#127758;
-                        </span>
-                        Remote - {location}
-                      </JobLocation>
-                    </MiddleContentWrapper>
-                    <BottomContentWrapper>
-                      <KeywordWrapper>
-                        {keywordArray.map(keyword => (
-                          <KeywordTag
-                            key={keyword}
-                            language={keyword}
-                            onClick={e => handleKeywordClick(e, keyword)}
-                          />
-                        ))}
-                      </KeywordWrapper>
-                    </BottomContentWrapper>
-                  </ContentWrapper>
-                </JobContent>
-              </JobCard>
+              <Link to={`/jobs/${id}`}>
+                <JobCard>
+                  <ConditionalRender
+                    Component={<JobLogo src={companyLogo} />}
+                    FallbackComponent={
+                      <JobLogoWrapper>{firstLetterOfCompany}</JobLogoWrapper>
+                    }
+                    shouldRender={!!companyLogo}
+                  />
+                  <JobContent>
+                    <ContentWrapper>
+                      <TopContentWrapper>
+                        <CardTitleWrapper>
+                          <JobTitle>{title.toLowerCase()}&nbsp;</JobTitle>
+                          <JobCompanyWrapper>
+                            <TextWrapper>at&nbsp;</TextWrapper>
+                            <JobCompany>
+                              {companyName.toLowerCase()}
+                            </JobCompany>
+                          </JobCompanyWrapper>
+                        </CardTitleWrapper>
+                        <PostedDate>
+                          {generatePostedDate(createdDate)}
+                        </PostedDate>
+                      </TopContentWrapper>
+                      <MiddleContentWrapper>
+                        <JobSalary>
+                          <span aria-label="money-icon" role="img">
+                            &#128176;
+                          </span>
+                          {formatDollarAmount(salaryNumber - 15000, true)}
+                          &nbsp;-&nbsp;
+                          {formatDollarAmount(salaryNumber, true)}
+                        </JobSalary>
+                        <JobLocation>
+                          <span aria-label="world-icon" role="img">
+                            &#127758;
+                          </span>
+                          Remote - {location}
+                        </JobLocation>
+                      </MiddleContentWrapper>
+                      <BottomContentWrapper>
+                        <KeywordWrapper>
+                          {keywordArray.map(keyword => (
+                            <KeywordTag
+                              key={keyword}
+                              language={keyword}
+                              onClick={e => handleKeywordClick(e, keyword)}
+                            />
+                          ))}
+                        </KeywordWrapper>
+                      </BottomContentWrapper>
+                    </ContentWrapper>
+                  </JobContent>
+                </JobCard>
+              </Link>
               <HorizontalDivider isLast={jobs.length - 1 === index} />
             </Fragment>
           );

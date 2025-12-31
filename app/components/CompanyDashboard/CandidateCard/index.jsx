@@ -1,5 +1,6 @@
 /* eslint-disable no-shadow, react/no-array-index-key */
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import T from 'prop-types';
 
 import { ConditionalRender } from 'components/base_ui';
@@ -118,7 +119,10 @@ const CandidateCard = ({
           </CircleGroup>
         </ImageGroup>
         <CandidateCardUserInfo>
-          <NameWrapper>{name}</NameWrapper>
+        <Link to={`/users/${id}`}>
+  <NameWrapper>{name}</NameWrapper>
+</Link>
+
           <PositionWrapper>{lastPosition}</PositionWrapper>
           {preferredLanguages.map((language, index) => (
             <StyledLanguageWrapper
